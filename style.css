@@ -1,0 +1,146 @@
+/* =========================================
+   1. تنسيقات عامة (Global Styles)
+   هدفها توحيد الشكل على كل المتصفحات
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+     box-sizing: border-box;/* أهم سطر: بيخلي الـ Padding والـ Border يتحسبوا من ضمن عرض العنصر، مش بيزودوه */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* خط نظيف وعصري، مريح للعين وموجود في كل الأجهزة */
+    line-height: 1.6; /* مسافة بين السطور لسهولة القراءة */
+    color: #333; /* لون نص رمادي غامق بدل الأسود الصريح لراحة العين */
+    background-color: #f9f9f9; /* لون خلفية فاتح جداً عشان يبرز المحتوى */
+}
+
+/* =========================================
+   2. الهيكل الخارجي (Layout)
+   ========================================= */
+main {
+    max-width: 1000px; /* بنحدد عرض أقصى للمحتوى عشان ميفردش أوي على الشاشات الكبيرة ويبان مشتت */
+    margin: 20px auto; /* auto بتخلي المحتوى في نص الشاشة بالضبط */
+    padding: 20px;
+    background: #fff; /* خلفية بيضاء سادة للمحتوى */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* ظل خفيف جداً بيدي إحساس بالعمق (Shadow Effect) */
+    border-radius: 8px; /* حواف ناعمة ودائرية */
+}
+
+header, footer {
+    text-align: center; /* توسيط العناوين والفوتر */
+    padding: 20px 0;
+}
+
+header h1 {
+    color: #2c3e50; /* لون كحلي غامق بيدي طابع رسمي Professional */
+    
+}
+
+/* =========================================
+   3. قائمة التنقل (Navigation)
+   ========================================= */
+nav ul {
+    background-color: #333; /* خلفية غامقة عشان تفصل الـ Nav عن باقي الصفحة */
+    list-style: none; /* بنشيل النقط السوداء التقليدية للقائمة */
+    display: flex; /* بنستخدم Flexbox عشان نخلي العناصر جنب بعض */
+    justify-content: center; /* بنوسط العناصر في نص الـ Nav */
+    padding: 10px 0;
+}
+
+nav ul li a {
+    display: block; /* عشان نخلي مساحة اللينك كلها قابلة للضغط مش الكلمة بس */
+    color: #fff; /* لون النص أبيض عشان يبان على الخلفية الغامقة */
+    text-decoration: none; /* بنشيل الخط اللي تحت اللينك */
+    padding: 10px 20px;
+    transition: background-color 0.3s; /* أنيميشن ناعم لما الماوس ييجي عليه */
+}
+
+/* لما الماوس ييجي على اللينك */
+nav ul li a:hover {
+    background-color: #555; /* بنفتح لون الخلفية شوية عشان ندي إحساس بالتفاعل */
+}
+
+/* تنسيق اللينك للصفحة الحالية (Active class) */
+nav ul li a.active {
+    background-color: #007bff; /* بنميز الصفحة اللي إحنا فيها بلون أزرق زاهي */
+    font-weight: bold;
+}
+
+
+/* صفحة الكورسات: الجدول (Table) */
+table {
+    width: 100%; /* الجدول بياخد عرض الصفحة كله */
+    border-collapse: collapse; /* بنلغي المسافات بين خلايا الجدول */
+    margin-top: 20px;
+}
+
+th, td {
+    text-align: left; /* المحاذاة لليسار للدقة */
+    padding: 15px; /* مسافة كافية جوه الخلية لسهولة القراءة */
+    border-bottom: 1px solid #ddd; /* خط فاصل رفيع تحت كل صف */
+}
+
+th {
+    background-color: #007bff; /* لون رأس الجدول أزرق */
+    color: white; /* لون النص أبيض */
+}
+
+/* تأثير الخطوط (Zebra Striping) - صف ملون وصف أبيض */
+tr:nth-child(even) {
+    background-color: #f2f2f2; /* تلوين الصفوف الزوجية لسهولة تتبع العين */
+}
+
+
+/* صفحات الـ Forms: Add Course & Contact */
+form {
+    max-width: 600px; /* بنصغر عرض الفورم عشان ميبقاش عريض أوي */
+    margin: 0 auto; /* توسيط الفورم */
+}
+
+label {
+    display: block; /* كل Label بياخد سطر لوحده فوق الـ Input */
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea {
+    width: 100%; /* الـ Inputs بتاخد عرض الفورم كله */
+    padding: 12px; /* مساحة واسعة للكتابة المريحة */
+    margin-bottom: 20px; /* مسافة بين كل Input واللي بعده */
+    border: 1px solid #ccc; /* إطار رفيع */
+    border-radius: 5px; /* حواف ناعمة */
+}
+
+textarea {
+    resize: vertical; /* المستخدم يقدر يطول الـ Textarea بس، مش يعرضها وتبوظ التصميم */
+}
+
+/* تنسيق الأزرار (Buttons) */
+button {
+    background-color: #28a745; /* لون أخضر ناجح للضغط */
+    color: white; /* نص أبيض */
+    border: none; /* شيلنا الإطار التقليدي */
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer; /* لما الماوس ييجي عليه بيبان إنه إيد بتضغط */
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #218838; /* لون أخضر أغمق شوية لما الماوس ييجي عليه */
+}
+@media (max-width: 768px){
+    nav ul{
+        flex-direction: column;
+    }
+    table{
+        display: block;
+        overflow-x: auto;
+    }
+}
